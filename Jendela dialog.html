@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jendela Dialog JavaScript</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .dialog-section {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .dialog-section:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .dialog-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dialog-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+            color: #fff;
+        }
+
+        /* Area untuk menampilkan hasil dari Confirm dan Prompt */
+        .output-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            color: #a7f3d0;
+            display: none; /* Disembunyikan awalnya */
+        }
+
+        /* Tombol Kembali Melayang */
+        .btn-kembali-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .btn-kembali-floating:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-kembali-floating">🏠 Kembali ke Index</a>
+
+    <div class="container">
+        <div class="header">
+            <h1>Materi 3: Jendela Dialog</h1>
+            <p>Implementasi alert(), confirm(), dan prompt() berdasarkan Petani Kode</p>
+        </div>
+
+        <div class="dialog-section">
+            <div class="dialog-title">⚠️ 1. Dialog Alert()</div>
+            <div class="dialog-desc">Hanya menampilkan pesan informasi kepada pengguna. Tidak mengembalikan nilai apa-apa.</div>
+            <button class="btn" onclick="tampilkanAlert()">Coba Alert</button>
+        </div>
+
+        <div class="dialog-section">
+            <div class="dialog-title">❓ 2. Dialog Confirm()</div>
+            <div class="dialog-desc">Meminta persetujuan (OK/Cancel). Mengembalikan nilai <strong>true</strong> atau <strong>false</strong>.</div>
+            <button class="btn" onclick="tampilkanConfirm()">Coba Confirm</button>
+            <div id="output-confirm" class="output-box"></div>
+        </div>
+
+        <div class="dialog-section">
+            <div class="dialog-title">⌨️ 3. Dialog Prompt()</div>
+            <div class="dialog-desc">Mengambil input teks dari pengguna. Mengembalikan nilai <strong>string</strong>.</div>
+            <button class="btn" onclick="tampilkanPrompt()">Coba Prompt</button>
+            <div id="output-prompt" class="output-box"></div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi 1: Alert
+        function tampilkanAlert() {
+            // Sintaks dasar alert
+            alert("Halo! Ini adalah contoh dialog Alert dari materi Petani Kode.");
+        }
+
+        // Fungsi 2: Confirm
+        function tampilkanConfirm() {
+            // confirm() akan menghasilkan nilai boolean (true/false)
+            var yakin = confirm("Apakah kamu yakin ingin belajar JavaScript hari ini?");
+            var outputBox = document.getElementById("output-confirm");
+            
+            outputBox.style.display = "block"; // Tampilkan kotak hasil
+            
+            if (yakin) {
+                // Jika user klik "OK" (true)
+                outputBox.innerHTML = 'Hasil: <span style="color: #34d399">true</span><br>Tanggapan: Mantap! Semangat terus belajarnya.';
+            } else {
+                // Jika user klik "Cancel" (false)
+                outputBox.innerHTML = 'Hasil: <span style="color: #f87171">false</span><br>Tanggapan: Yahh, sayang sekali. Mungkin besok ya.';
+            }
+        }
+
+        // Fungsi 3: Prompt
+        function tampilkanPrompt() {
+            // prompt("Teks Pertanyaan", "Nilai Default")
+            var nama = prompt("Siapa nama kamu?", "Programmer Hebat");
+            var outputBox = document.getElementById("output-prompt");
+            
+            outputBox.style.display = "block"; // Tampilkan kotak hasil
+            
+            if (nama != null && nama != "") {
+                // Jika user mengisi nama dan klik OK
+                outputBox.innerHTML = "Hasil Input: " + nama + "<br>Tanggapan: Salam kenal, " + nama + "!";
+            } else {
+                // Jika user mengosongkan atau klik Cancel
+                outputBox.innerHTML = 'Hasil Input: <span style="color: #f87171">null/kosong</span><br>Tanggapan: Kamu tidak memasukkan nama.';
+            }
+        }
+    </script>
+
+</body>
+</html>

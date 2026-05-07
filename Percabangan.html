@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percabangan if/else/if</title>
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: #0f172a; /* Latar belakang gelap modern */
+            background-image: 
+                radial-gradient(at 20% 30%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Desain Card Glassmorphism */
+        .container {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Ikon Dekorasi di Atas */
+        .icon-top {
+            font-size: 48px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px rgba(56, 189, 248, 0.4));
+        }
+
+        h1 {
+            color: #f8fafc;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Gaya Input yang Modern */
+        .input-group {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 18px;
+            color: #f8fafc;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Tombol dengan Efek Glow */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(56, 189, 248, 0.8);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Tampilan Hasil yang Didesain Ulang */
+        #result {
+            margin-top: 25px;
+            padding: 0;
+            background-color: transparent;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 0;
+            overflow: hidden;
+        }
+
+        #result.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            height: auto;
+            padding: 20px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            border-radius: 16px;
+        }
+
+        #result p {
+            font-size: 16px;
+            color: #a7f3d0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Membuat huruf Grade jadi besar */
+        #result strong {
+            font-size: 42px;
+            color: #34d399;
+            line-height: 1;
+            filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.4));
+        }
+
+        /* Tombol Kembali */
+        .btn-kembali-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .btn-kembali-floating:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-kembali-floating">🏠 Kembali ke Index</a>
+
+    <div class="container">
+        <div class="icon-top">🎓</div>
+        <h1>Percabangan if/else/if</h1>
+        
+        <form id="gradeForm">
+            <div class="input-group">
+                <label for="nilai">Inputkan nilai akhir:</label>
+                <input type="number" id="nilai" min="0" max="100" placeholder="Contoh: 85" required>
+            </div>
+            
+            <button type="button" onclick="calculateGrade()">Hitung Grade</button>
+        </form>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // ISI LOGIKA JAVASCRIPT TIDAK DIUBAH SAMA SEKALI
+        function calculateGrade() {
+            const nilai = parseFloat(document.getElementById('nilai').value);
+            const resultDiv = document.getElementById('result');
+            
+            // Validasi tambahan agar tidak error jika input kosong
+            if (isNaN(nilai)) return; 
+
+            let grade = "";
+            if (nilai >= 90) grade = "A";
+            else if (nilai >= 80) grade = "B+";
+            else if (nilai >= 70) grade = "B";
+            else if (nilai >= 60) grade = "C+";
+            else if (nilai >= 50) grade = "C";
+            else if (nilai >= 40) grade = "D";
+            else if (nilai >= 30) grade = "E";
+            else grade = "F";
+            
+            // Sedikit memodifikasi template literal HTML agar hasil Grade menjadi tebal & besar
+            resultDiv.innerHTML = `<p>Grade anda: <strong>${grade}</strong></p>`;
+            resultDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>

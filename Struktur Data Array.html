@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Array Sekolah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Manipulasi Array Nama Sekolah</h2>
+
+<div id="output"></div>
+
+<script>
+    const output = document.getElementById("output");
+
+    function tampilkanArray(judul, array) {
+        output.innerHTML += `
+            <div class="box">
+                <strong>${judul}</strong><br>
+                ${array.join(", ")}
+            </div>
+        `;
+    }
+
+    // 1. Array awal
+    let namasekolah = ["sd", "smp", "smk", "universitas"];
+    tampilkanArray("Array Awal:", namasekolah);
+
+    // 2. Ganti nama SD dan SMP
+    namasekolah[0] = "sekolah idaman";
+    namasekolah[1] = "sekolah nyaman";
+    tampilkanArray("Setelah Mengganti SD & SMP:", namasekolah);
+
+    // 3. Hapus SD dan Universitas
+    namasekolah.splice(0, 1); // hapus sekolah idaman
+    namasekolah.splice(namasekolah.indexOf("universitas"), 1);
+    tampilkanArray("Setelah Menghapus SD & Universitas:", namasekolah);
+</script>
+
+</body>
+</html>
+ 

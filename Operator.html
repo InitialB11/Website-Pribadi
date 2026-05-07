@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator JavaScript</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px 100px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            color: #f8fafc;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p { color: #94a3b8; font-size: 14px; }
+
+        .operator-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .operator-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Form Layout */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"], select {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 80px;
+            outline: none;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #38bdf8;
+        }
+
+        .btn {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .output-box {
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 15px;
+            color: #a7f3d0;
+            border-left: 4px solid #10b981;
+        }
+
+        /* Tombol Kembali Melayang */
+        .btn-kembali-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .btn-kembali-floating:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-kembali-floating">🏠 Kembali ke Index</a>
+
+    <div class="container">
+        <div class="header">
+            <h1>Materi 4: Operator</h1>
+            <p>Interaktif: Aritmatika, Perbandingan, Logika, dan Ternary</p>
+        </div>
+
+        <div class="operator-card">
+            <div class="card-title">🧮 1. Operator Aritmatika</div>
+            <div class="input-group">
+                <input type="number" id="arit-a" value="10" placeholder="Nilai A">
+                <select id="arit-op">
+                    <option value="+">+ (Tambah)</option>
+                    <option value="-">- (Kurang)</option>
+                    <option value="*">* (Kali)</option>
+                    <option value="/">/ (Bagi)</option>
+                    <option value="%">% (Sisa Bagi / Modulo)</option>
+                    <option value="**">** (Pangkat)</option>
+                </select>
+                <input type="number" id="arit-b" value="3" placeholder="Nilai B">
+                <button class="btn" onclick="hitungAritmatika()">Hitung</button>
+            </div>
+            <div id="hasil-aritmatika" class="output-box">Hasil: 10 + 3 = 13</div>
+        </div>
+
+        <div class="operator-card">
+            <div class="card-title">⚖️ 2. Operator Perbandingan</div>
+            <div class="input-group">
+                <input type="number" id="band-a" value="5" placeholder="Nilai A">
+                <select id="band-op">
+                    <option value="==">== (Sama dengan)</option>
+                    <option value="!=">!= (Tidak sama)</option>
+                    <option value=">">> (Lebih besar)</option>
+                    <option value="<">< (Lebih kecil)</option>
+                    <option value=">=">>= (Lebih besar sama dengan)</option>
+                </select>
+                <input type="number" id="band-b" value="10" placeholder="Nilai B">
+                <button class="btn" onclick="hitungPerbandingan()">Cek</button>
+            </div>
+            <div id="hasil-perbandingan" class="output-box">Hasil: 5 == 10 adalah false</div>
+        </div>
+
+        <div class="operator-card">
+            <div class="card-title">🔌 3. Operator Logika</div>
+            <div class="input-group">
+                <select id="logika-a">
+                    <option value="true">True (Benar)</option>
+                    <option value="false">False (Salah)</option>
+                </select>
+                <select id="logika-op">
+                    <option value="&&">&& (AND)</option>
+                    <option value="||">|| (OR)</option>
+                </select>
+                <select id="logika-b">
+                    <option value="true">True (Benar)</option>
+                    <option value="false">False (Salah)</option>
+                </select>
+                <button class="btn" onclick="hitungLogika()">Cek Logika</button>
+            </div>
+            <div id="hasil-logika" class="output-box">Hasil: true && true adalah true</div>
+        </div>
+
+        <div class="operator-card">
+            <div class="card-title">❓ 4. Operator Ternary ( ? : )</div>
+            <p style="color:#94a3b8; font-size:13px; margin-bottom:10px;">Bentuk singkat dari percabangan if/else.</p>
+            <div class="input-group">
+                <input type="number" id="ternary-umur" value="16" placeholder="Masukkan Umur Anda">
+                <button class="btn" onclick="hitungTernary()">Cek Umur</button>
+            </div>
+            <div id="hasil-ternary" class="output-box">Apakah umur >= 18 ? "Dewasa" : "Bocil" -> Bocil</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi Operator Aritmatika
+        function hitungAritmatika() {
+            let a = parseFloat(document.getElementById('arit-a').value);
+            let b = parseFloat(document.getElementById('arit-b').value);
+            let op = document.getElementById('arit-op').value;
+            let hasil = 0;
+
+            switch(op) {
+                case '+': hasil = a + b; break;
+                case '-': hasil = a - b; break;
+                case '*': hasil = a * b; break;
+                case '/': hasil = a / b; break;
+                case '%': hasil = a % b; break;
+                case '**': hasil = a ** b; break;
+            }
+            
+            document.getElementById('hasil-aritmatika').innerText = `Hasil: ${a} ${op} ${b} = ${hasil}`;
+        }
+
+        // Fungsi Operator Perbandingan
+        function hitungPerbandingan() {
+            let a = parseFloat(document.getElementById('band-a').value);
+            let b = parseFloat(document.getElementById('band-b').value);
+            let op = document.getElementById('band-op').value;
+            let hasil;
+
+            switch(op) {
+                case '==': hasil = (a == b); break;
+                case '!=': hasil = (a != b); break;
+                case '>': hasil = (a > b); break;
+                case '<': hasil = (a < b); break;
+                case '>=': hasil = (a >= b); break;
+            }
+
+            // Mewarnai teks true (hijau) / false (merah)
+            let warna = hasil ? '#34d399' : '#f87171';
+            document.getElementById('hasil-perbandingan').innerHTML = `Hasil: ${a} ${op} ${b} adalah <span style="color:${warna}">${hasil}</span>`;
+        }
+
+        // Fungsi Operator Logika
+        function hitungLogika() {
+            let a = document.getElementById('logika-a').value === 'true';
+            let b = document.getElementById('logika-b').value === 'true';
+            let op = document.getElementById('logika-op').value;
+            let hasil;
+
+            if (op === '&&') {
+                hasil = a && b;
+            } else if (op === '||') {
+                hasil = a || b;
+            }
+
+            let warna = hasil ? '#34d399' : '#f87171';
+            document.getElementById('hasil-logika').innerHTML = `Hasil: ${a} ${op} ${b} adalah <span style="color:${warna}">${hasil}</span>`;
+        }
+
+        // Fungsi Operator Ternary
+        function hitungTernary() {
+            let umur = parseInt(document.getElementById('ternary-umur').value);
+            
+            // Konsep Operator Ternary: (kondisi) ? "jika benar" : "jika salah"
+            let status = (umur >= 18) ? "Boleh Masuk 🟢" : "Tidak Boleh Masuk 🔴";
+            
+            document.getElementById('hasil-ternary').innerHTML = `Logika: (umur >= 18) ? "Boleh" : "Tidak" <br><br><b>Status Kamu: ${status}</b>`;
+        }
+    </script>
+</body>
+</html>

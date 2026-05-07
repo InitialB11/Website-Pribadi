@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Workspace - Minimalist</title>
+    <style>
+        /* Reset & Base */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        /* Smooth Scrolling untuk seluruh halaman */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar yang Elegan */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 100%, rgba(139, 92, 246, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 60%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            /* Perbaikan layout agar scroll tidak tertahan */
+            align-items: flex-start; 
+            padding: 40px 20px;
+            overflow-x: hidden;
+            /* Paksa GPU rendering untuk animasi scroll yang mulus */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container Utama */
+        .workspace-container {
+            width: 100%;
+            max-width: 900px;
+            /* Margin auto membuat posisinya di tengah secara vertikal & horizontal tanpa merusak scroll */
+            margin: auto; 
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            
+            /* Optimasi Performa Scroll */
+            transform: translateZ(0);
+            will-change: transform, opacity;
+            
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        .workspace-container.fade-out {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card File */
+        .card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-decoration: none;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            cursor: pointer;
+            
+            /* Setup animasi stagger (muncul satu per satu) */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            
+            /* Optimasi efek hover */
+            transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            will-change: transform, box-shadow;
+        }
+
+        @keyframes cardReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Jeda waktu animasi untuk tiap card */
+        .card:nth-child(1) { animation-delay: 0.10s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.20s; }
+        .card:nth-child(4) { animation-delay: 0.25s; }
+        .card:nth-child(5) { animation-delay: 0.30s; }
+        .card:nth-child(6) { animation-delay: 0.35s; }
+        .card:nth-child(7) { animation-delay: 0.40s; }
+        .card:nth-child(8) { animation-delay: 0.45s; }
+
+        .card:hover {
+            background: rgba(56, 189, 248, 0.05);
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3), 
+                        0 0 15px rgba(56, 189, 248, 0.15);
+        }
+
+        .card.card-clicked {
+            transform: scale(0.92) !important;
+            background: rgba(56, 189, 248, 0.2) !important;
+            border-color: rgba(56, 189, 248, 0.6) !important;
+            box-shadow: none !important;
+            transition: all 0.2s ease !important;
+        }
+
+        /* Ikon styling */
+        .icon-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(-5deg);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Teks Card */
+        .info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #f1f5f9;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Responsivitas untuk HP */
+        @media (max-width: 640px) {
+            .workspace-container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-container" id="workspace">
+        <div class="header">
+            <h1>Tugas JavaScript.</h1>
+            <p>Pilih file di bawah ini untuk melihat hasil codingan.</p>
+        </div>
+
+        <div class="grid">
+            <a href="Fungsi Output.html" target="_blank" class="card">
+                <div class="icon-wrapper">⚡</div>
+                <div class="info">
+                    <span class="title">Fungsi Output Javascript</span>
+                    <span class="subtitle">Fungsi Output</span>
+                </div>
+            </a>
+
+            <a href="Variabel.html" target="_blank" class="card">
+                <div class="icon-wrapper">🎭</div>
+                <div class="info">
+                    <span class="title">Variabel dan Tipe Data Javascript</span>
+                    <span class="subtitle">Variabel</span>
+                </div>
+            </a>
+
+            <a href="Jendela dialog.html" target="_blank" class="card">
+                <div class="icon-wrapper">🚦</div>
+                <div class="info">
+                    <span class="title">Jendela Dialog Untuk Input Javascript</span>
+                    <span class="subtitle">Jendela Dialog</span>
+                </div>
+            </a>
+
+            <a href="Operator.html" target="_blank" class="card">
+                <div class="icon-wrapper">🌠</div>
+                <div class="info">
+                    <span class="title">Operator Javascript</span>
+                    <span class="subtitle">Operator</span>
+                </div>
+            </a>
+
+            <a href="Percabangan.html" target="_blank" class="card">
+                <div class="icon-wrapper">🎭</div>
+                <div class="info">
+                    <span class="title">Percabangan Javascript</span>
+                    <span class="subtitle">Percabangan</span>
+                </div>
+            </a>
+
+            <a href="JS pengulangan.html" target="_blank" class="card">
+                <div class="icon-wrapper">⚡</div>
+                <div class="info">
+                    <span class="title">Perulangan Javascript</span>
+                    <span class="subtitle">Perulangan</span>
+                </div>
+            </a>
+
+            <a href="Struktur Data Array.html " target="_blank" class="card">
+                <div class="icon-wrapper">🌠</div>
+                <div class="info">
+                    <span class="title">Struktur Data Array Javascript</span>
+                    <span class="subtitle">Struktur Data Array</span>
+                </div>
+            </a>
+
+            <a href="Fungsi Javascript1.html" target="_blank" class="card">
+                <div class="icon-wrapper">🚦</div>
+                <div class="info">
+                    <span class="title">Fungsi Javascript</span>
+                    <span class="subtitle">Fungsi JS</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const href = this.getAttribute('href');
+                const target = this.getAttribute('target');
+                const container = document.getElementById('workspace');
+
+                this.classList.add('card-clicked');
+
+                setTimeout(() => {
+                    container.classList.add('fade-out');
+                }, 150);
+
+                setTimeout(() => {
+                    if (target === '_blank') {
+                        window.open(href, '_blank');
+                        
+                        setTimeout(() => {
+                            container.classList.remove('fade-out');
+                            this.classList.remove('card-clicked');
+                        }, 100);
+                    } else {
+                        window.location.href = href;
+                    }
+                }, 550);
+            });
+        });
+
+        // Pengaman reset animasi jika diakses via tombol 'Back' browser
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                document.getElementById('workspace').classList.remove('fade-out');
+                document.querySelectorAll('.card-clicked').forEach(el => el.classList.remove('card-clicked'));
+            }
+        });
+    </script>
+
+</body>
+</html>
